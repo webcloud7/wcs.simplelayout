@@ -44,6 +44,22 @@
       name="@row-configuration"
       />
 
+  <plone:service
+      method="GET"
+      factory=".block_template.BlockTemplateGet"
+      for="plone.base.interfaces.IPloneSiteRoot"
+      permission="plone.schemaeditor.ManageSchemata"
+      name="@block-template"
+      />
+
+  <plone:service
+      method="PATCH"
+      factory=".block_template.BlockTemplatePatch"
+      for="plone.base.interfaces.IPloneSiteRoot"
+      permission="plone.schemaeditor.ManageSchemata"
+      name="@block-template"
+      />
+
   <adapter factory=".schema.FixedSerializeSchemaToJson" />
 
 </configure>
