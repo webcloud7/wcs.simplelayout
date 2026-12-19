@@ -22539,7 +22539,7 @@ function _sfc_render$n(_ctx, _cache, $props, $setup, $data, $options) {
             }, [
               createBaseVNode("a", {
                 class: "dropdown-item",
-                onClick: () => $options.newWidth(width.cols),
+                onClick: withModifiers(() => $options.newWidth(width.cols), ["prevent"]),
                 href: "#"
               }, toDisplayString(width.label), 9, _hoisted_4$b)
             ]);
