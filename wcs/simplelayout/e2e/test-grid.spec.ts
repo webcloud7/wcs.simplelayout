@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures';
+import { createContentPage } from './helpers';
 
 test.describe('Simplelayout Grid', () => {
   test('Add rows, columns, and change widths', async ({ authenticatedPage: page }) => {
@@ -65,5 +66,31 @@ test.describe('Simplelayout Grid', () => {
 
     await expect(page.locator('.sl-col.col-9')).toHaveCount(1);
     await expect(page.locator('.sl-col.col-3')).toHaveCount(1);
+  });
+
+  test('Changing the column width keeps the scroll position', async ({ authenticatedPage: page }) => {
+    // Bootstrap scrolls smoothly by default, which hides the jump from an immediate check
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 400 });
+    await createContentPage(page, 'test page');
+    await expect(page.locator('.sl-row')).toHaveCount(1);
+
+    const row = page.locator('.sl-row').first();
+    await row.hover();
+    await row.locator('button:has-text("Width: 100%")').click();
+
+    const width = row.locator('.dropdown-menu.show a:has-text("25%")');
+    await width.scrollIntoViewIfNeeded();
+    const scrollPosition = await page.evaluate(() => window.scrollY);
+    expect(scrollPosition, 'The page needs to be scrolled down').toBeGreaterThan(0);
+
+    await width.click();
+    await expect(row.locator('.sl-col.col-3')).toHaveCount(1);
+
+    expect(
+      await page.evaluate(() => window.scrollY),
+      'The page should not scroll when changing the column width'
+    ).toBe(scrollPosition);
+    expect(page.url(), 'The link should not be followed').not.toContain('#');
   });
 });

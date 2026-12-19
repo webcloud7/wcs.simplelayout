@@ -28,7 +28,7 @@
           <li>
             <a
               class="dropdown-item"
-              @click="() => newWidth(width.cols)"
+              @click.prevent="() => newWidth(width.cols)"
               href="#"
               >{{ width.label }}</a
             >
